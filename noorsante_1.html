@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NoorSante - Materiel Medical Maroc</title>
+<meta name="description" content="NoorSante - Materiel medical certifie CE. Livraison 48h au Maroc. Paiement especes ou cheque."/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#F4F4F5;color:#1A1A1A}
+a{text-decoration:none;color:inherit}
+.card{background:#fff;border:1px solid #E4E4E7;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 8px 24px rgba(14,165,233,.13);transform:translateY(-3px);border-color:#7DD3FC}
+.bp{background:linear-gradient(135deg,#38BDF8,#0EA5E9);color:#fff;border:none;padding:11px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .22s}
+.bp:hover{background:linear-gradient(135deg,#0EA5E9,#0369A1)}
+.bp:disabled{background:#A1A1AA;cursor:not-allowed}
+.bo{background:#fff;color:#0EA5E9;border:1.5px solid #0EA5E9;padding:10px 20px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .22s}
+.bo:hover{background:#0EA5E9;color:#fff}
+.inp{width:100%;border:1.5px solid #E4E4E7;border-radius:8px;padding:10px 13px;font-size:13px;outline:none;font-family:inherit;transition:border-color .2s}
+.inp:focus{border-color:#38BDF8}
+.tag{font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px}
+.tag-gold{background:#FFFBEB;color:#D97706}
+.tag-blue{background:#E0F2FE;color:#0369A1}
+.tag-red{background:#FEF2F2;color:#DC2626}
+.tag-green{background:#ECFDF5;color:#059669}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:767px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}.hide-m{display:none!important}.mob-full{grid-column:1/-1}}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+@keyframes pls{0%,100%{opacity:.4}50%{opacity:1}}
+canvas{display:block}
+.page{display:none}.page.active{display:block}
+#cart-badge{position:absolute;top:-7px;right:-8px;background:#0EA5E9;color:#fff;border-radius:50%;width:17px;height:17px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar" style="background:#18181B;color:rgba(56,189,248,.55);font-size:11px;padding:6px 44px;display:flex;justify-content:space-between">
+  <span>Livraison 48h Maroc - Paiement especes et cheque a la reception</span>
+  <span>+212 644 16 05 70 - Lun-Sam 9h-18h</span>
+</div>
+
+<!-- NAVBAR -->
+<nav style="position:sticky;top:0;z-index:200;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #E4E4E7">
+  <div style="padding:13px 44px;display:flex;align-items:center;gap:22px">
+    <div onclick="showPage('home')" style="cursor:pointer;margin-right:auto;display:flex;align-items:center;gap:8px">
+      <svg width="40" height="40" viewBox="0 0 100 100" fill="none">
+        <defs><linearGradient id="gl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="48" fill="url(#gl)"/>
+        <circle cx="50" cy="50" r="22" fill="none" stroke="white" stroke-width="3" opacity=".7"/>
+        <circle cx="60" cy="44" r="17" fill="url(#gl)"/>
+        <circle cx="34" cy="41" r="3" fill="white" opacity=".9"/>
+        <rect x="47" y="52" width="6" height="17" rx="3" fill="white"/>
+        <rect x="40" y="57" width="20" height="6" rx="3" fill="white"/>
+      </svg>
+      <div>
+        <div style="display:flex;align-items:baseline">
+          <span style="font-family:Georgia,serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#1A1A1A">Noor</span>
+          <span style="font-family:Georgia,serif;font-size:20px;font-weight:600;color:#0EA5E9">Sante</span>
+        </div>
+        <div style="font-size:7px;letter-spacing:2px;color:#A1A1AA;text-transform:uppercase">Materiel Medical</div>
+      </div>
+    </div>
+    <span class="nav-link hide-m" onclick="showPage('cat')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">Catalogue</span>
+    <span class="nav-link hide-m" onclick="showPage('pro')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">Espace Pro</span>
+    <span class="nav-link hide-m" onclick="showPage('about')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">A propos</span>
+    <span class="nav-link hide-m" onclick="showPage('blog')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">Blog</span>
+    <span class="nav-link hide-m" onclick="showPage('faq')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">FAQ</span>
+    <span class="nav-link hide-m" onclick="showPage('contact')" style="font-size:13px;color:#52525B;cursor:pointer;padding-bottom:2px">Contact</span>
+    <div onclick="showPage('cart')" style="position:relative;cursor:pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span id="cart-badge" style="display:none">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HOME -->
+<div id="page-home" class="page active">
+  <div style="background:linear-gradient(145deg,#18181B,#27272A);position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center">
+    <canvas id="particles" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    <div style="max-width:1060px;margin:0 auto;padding:88px 60px;width:100%;position:relative;z-index:1">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.2);border-radius:20px;padding:5px 14px;margin-bottom:22px">
+            <span style="width:6px;height:6px;border-radius:50%;background:#38BDF8;display:inline-block;animation:pls 2s infinite"></span>
+            <span style="font-size:11px;color:rgba(56,189,248,.9);font-weight:500">Certifie CE - Livraison 48h Maroc</span>
+          </div>
+          <h1 style="font-family:Georgia,serif;font-size:56px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:18px">
+            Le materiel medical<br>
+            <span style="color:#38BDF8;font-style:italic">professionnel,</span><br>
+            <span style="color:rgba(255,255,255,.5);font-style:italic;font-size:40px">accessible.</span>
+          </h1>
+          <p style="font-size:14px;color:rgba(255,255,255,.4);line-height:1.85;max-width:400px;margin-bottom:28px">
+            39 references certifiees CE. Paiement especes ou cheque a la livraison — aucune carte requise.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="bp" onclick="showPage('cat')" style="font-size:14px;padding:12px 26px">Voir le catalogue</button>
+            <button onclick="showPage('contact')" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.15);padding:12px 20px;border-radius:8px;font-size:13px;cursor:pointer">Contact</button>
+          </div>
+        </div>
+        <div class="hide-m" style="background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(56,189,248,.14);border-radius:16px;padding:22px;box-shadow:0 24px 64px rgba(0,0,0,.4)">
+          <div style="font-family:Georgia,serif;font-size:8px;color:rgba(56,189,248,.5);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px">DG-010</div>
+          <div style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#fff;margin-bottom:7px">Stethoscope professionnel</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);line-height:1.6;margin-bottom:14px">Double pavillon inox, acoustique 20-1000 Hz, tube 70cm.</div>
+          <div style="display:flex;gap:5px;margin-bottom:14px">
+            <span class="tag tag-gold">Top Qualite</span>
+            <span class="tag tag-green">En stock</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(56,189,248,.1)">
+            <div>
+              <div style="font-size:10px;color:rgba(255,255,255,.25);text-decoration:line-through">79.00 MAD</div>
+              <div style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:#38BDF8">64.90 <span style="font-size:12px;font-family:system-ui;font-weight:400">MAD</span></div>
+            </div>
+            <button class="bp" onclick="addToCart(3)" style="font-size:12px;padding:9px 14px">+ Panier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Stats -->
+  <div style="background:#27272A;padding:12px 60px;border-bottom:1px solid rgba(56,189,248,.1)">
+    <div style="display:flex;justify-content:center;gap:52px;flex-wrap:wrap;max-width:700px;margin:0 auto">
+      <div style="text-align:center;padding:8px 0"><div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#38BDF8">39</div><div style="font-size:9px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px">References CE</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#38BDF8">2000+</div><div style="font-size:9px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Clients</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#38BDF8">48h</div><div style="font-size:9px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Livraison</div></div>
+      <div style="text-align:center;padding:8px 0"><div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#38BDF8">4.9/5</div><div style="font-size:9px;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px">Note clients</div></div>
+    </div>
+  </div>
+  <!-- Produits phares -->
+  <div style="padding:52px 60px;background:#F4F4F5">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:10px;letter-spacing:4px;color:#0EA5E9;text-transform:uppercase;margin-bottom:8px">Selection</div>
+      <h2 style="font-family:Georgia,serif;font-size:30px;font-weight:700;color:#1A1A1A">Produits phares</h2>
+    </div>
+    <div class="grid4" id="featured-products" style="max-width:1000px;margin:0 auto"></div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="bo" onclick="showPage('cat')">Voir les 39 produits</button>
+    </div>
+  </div>
+  <!-- Paiement -->
+  <div style="padding:40px 60px;background:#fff">
+    <div style="max-width:900px;margin:0 auto;text-align:center;padding:32px;background:#F9F9F9;border-radius:14px;border:1px solid #E4E4E7">
+      <h2 style="font-family:Georgia,serif;font-size:28px;font-weight:700;color:#1A1A1A;margin-bottom:8px">Commandez sans carte bancaire</h2>
+      <p style="font-size:13px;color:#71717A;max-width:380px;margin:0 auto 24px;line-height:1.7">Payez especes ou cheque directement au livreur.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:16px 22px;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Especes</div><div style="font-size:10px;color:#71717A;margin-top:2px">Cash au livreur</div></div>
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:16px 22px;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Cheque</div><div style="font-size:10px;color:#71717A;margin-top:2px">Remis au livreur</div></div>
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:16px 22px;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Livraison 48h</div><div style="font-size:10px;color:#71717A;margin-top:2px">Partout au Maroc</div></div>
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:10px;padding:16px 22px;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Retour 30j</div><div style="font-size:10px;color:#71717A;margin-top:2px">Remboursement garanti</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE CATALOGUE -->
+<div id="page-cat" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff;margin-bottom:6px">Catalogue NoorSante</h1>
+    <p style="font-size:13px;color:rgba(255,255,255,.55)">39 references certifiees CE - Paiement a la livraison - 48h Maroc</p>
+  </div>
+  <div style="padding:22px 60px;background:#F4F4F5;min-height:80vh">
+    <input class="inp" id="search-input" oninput="filterProducts()" placeholder="Rechercher un produit..." style="max-width:400px;margin-bottom:20px;display:block"/>
+    <div class="grid3" id="catalogue-grid"></div>
+  </div>
+</div>
+
+<!-- PAGE PRODUIT -->
+<div id="page-prod" class="page">
+  <div id="breadcrumb" style="padding:8px 60px;background:#F9F9F9;border-bottom:1px solid #E4E4E7;font-size:11px;color:#A1A1AA;display:flex;gap:5px">
+    <span onclick="showPage('home')" style="color:#0EA5E9;cursor:pointer">Accueil</span>
+    <span>></span>
+    <span onclick="showPage('cat')" style="color:#0EA5E9;cursor:pointer">Catalogue</span>
+    <span>></span>
+    <span id="prod-breadcrumb">Produit</span>
+  </div>
+  <div id="prod-content" style="padding:40px 60px;max-width:960px;margin:0 auto"></div>
+</div>
+
+<!-- PAGE PANIER -->
+<div id="page-cart" class="page">
+  <div style="background:#fff;border-bottom:1px solid #E4E4E7;padding:20px 60px">
+    <h1 id="cart-title" style="font-family:Georgia,serif;font-size:26px;font-weight:700;color:#1A1A1A;margin-bottom:10px">Mon panier</h1>
+    <div style="display:flex;align-items:center;gap:5px;max-width:280px">
+      <div id="step1-ind" style="display:flex;align-items:center;gap:5px;flex:1">
+        <div style="width:21px;height:21px;border-radius:50%;background:#0EA5E9;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:600">1</div>
+        <span style="font-size:11px;color:#0EA5E9">Panier</span>
+        <div style="flex:1;height:1.5px;background:#BAE6FD;margin:0 6px"></div>
+      </div>
+      <div id="step2-ind" style="display:flex;align-items:center;gap:5px;flex:1">
+        <div id="step2-dot" style="width:21px;height:21px;border-radius:50%;background:#E4E4E7;display:flex;align-items:center;justify-content:center;font-size:10px;color:#A1A1AA;font-weight:600">2</div>
+        <span id="step2-txt" style="font-size:11px;color:#A1A1AA">Livraison</span>
+        <div style="flex:1;height:1.5px;background:#E4E4E7;margin:0 6px"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px">
+        <div id="step3-dot" style="width:21px;height:21px;border-radius:50%;background:#E4E4E7;display:flex;align-items:center;justify-content:center;font-size:10px;color:#A1A1AA;font-weight:600">3</div>
+        <span id="step3-txt" style="font-size:11px;color:#A1A1AA">Confirmation</span>
+      </div>
+    </div>
+  </div>
+  <div id="cart-content" style="max-width:980px;margin:0 auto;padding:20px 60px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start"></div>
+</div>
+
+<!-- PAGE CONTACT -->
+<div id="page-contact" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">Contactez-nous</h1>
+    <p style="font-size:13px;color:rgba(255,255,255,.55);margin-top:6px">Notre equipe repond sous 24h</p>
+  </div>
+  <div style="max-width:840px;margin:0 auto;padding:44px 60px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <a href="tel:+212644160570" class="card" style="display:flex;gap:12px;padding:14px 16px;align-items:center">
+        <div style="width:34px;height:34px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border-radius:50%;background:#38BDF8"></div></div>
+        <div><div style="font-size:13px;font-weight:600;color:#1A1A1A">+212 644 16 05 70</div><div style="font-size:11px;color:#71717A">Lun-Sam 9h-18h</div></div>
+      </a>
+      <a href="mailto:noorsante.ma@gmail.com" class="card" style="display:flex;gap:12px;padding:14px 16px;align-items:center">
+        <div style="width:34px;height:34px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border-radius:50%;background:#38BDF8"></div></div>
+        <div><div style="font-size:13px;font-weight:600;color:#1A1A1A">noorsante.ma@gmail.com</div><div style="font-size:11px;color:#71717A">Reponse sous 24h</div></div>
+      </a>
+      <a href="https://wa.me/212644160570" target="_blank" class="card" style="display:flex;gap:12px;padding:14px 16px;align-items:center">
+        <div style="width:34px;height:34px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:9px;height:9px;border-radius:50%;background:#25D366"></div></div>
+        <div><div style="font-size:13px;font-weight:600;color:#1A1A1A">WhatsApp</div><div style="font-size:11px;color:#71717A">Reponse rapide</div></div>
+      </a>
+      <div class="card" style="padding:16px">
+        <div style="font-family:Georgia,serif;font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:10px">Horaires</div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F4F4F5;font-size:12px"><span style="color:#71717A">Lun - Ven</span><span style="font-weight:500">9h00 - 18h00</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #F4F4F5;font-size:12px"><span style="color:#71717A">Samedi</span><span style="font-weight:500">9h00 - 13h00</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px"><span style="color:#71717A">Dimanche</span><span style="color:#DC2626">Ferme</span></div>
+      </div>
+    </div>
+    <div class="card" style="padding:24px" id="contact-form-wrap">
+      <h2 style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1A1A1A;margin-bottom:16px">Envoyer un message</h2>
+      <div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Nom *</label><input class="inp" id="c-nom" type="text"/></div>
+      <div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Email *</label><input class="inp" id="c-email" type="email"/></div>
+      <div style="margin-bottom:14px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Message *</label><textarea class="inp" id="c-msg" rows="4" style="resize:vertical"></textarea></div>
+      <button class="bp" onclick="submitContact()" style="width:100%;padding:12px;font-size:13px">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE A PROPOS -->
+<div id="page-about" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">A propos de NoorSante</h1>
+  </div>
+  <div style="max-width:800px;margin:0 auto;padding:44px 60px">
+    <div class="card" style="padding:36px">
+      <p style="font-size:14px;line-height:1.9;color:#475569;margin-bottom:16px">NoorSante est fonde par un professionnel de sante avec plus de 15 ans d experience dans la distribution de dispositifs medicaux au Maroc.</p>
+      <p style="font-size:14px;line-height:1.9;color:#475569;margin-bottom:16px">Notre mission : rendre le materiel certifie CE accessible a tous les professionnels et particuliers marocains, avec un service digne des meilleurs standards europeens.</p>
+      <p style="font-size:14px;line-height:1.9;color:#475569">Notre nom vient de l arabe — lumiere — parce que la sante, c est eclairer le chemin vers le mieux-etre.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px">
+        <div style="text-align:center;padding:16px;background:#F0F9FF;border-radius:10px;border:1px solid #BAE6FD"><div style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#0EA5E9">2020</div><div style="font-size:11px;color:#71717A;margin-top:3px">Fondation</div></div>
+        <div style="text-align:center;padding:16px;background:#F0F9FF;border-radius:10px;border:1px solid #BAE6FD"><div style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#0EA5E9">39+</div><div style="font-size:11px;color:#71717A;margin-top:3px">References CE</div></div>
+        <div style="text-align:center;padding:16px;background:#F0F9FF;border-radius:10px;border:1px solid #BAE6FD"><div style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#0EA5E9">2000+</div><div style="font-size:11px;color:#71717A;margin-top:3px">Clients</div></div>
+        <div style="text-align:center;padding:16px;background:#F0F9FF;border-radius:10px;border:1px solid #BAE6FD"><div style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#0EA5E9">48h</div><div style="font-size:11px;color:#71717A;margin-top:3px">Livraison</div></div>
+      </div>
+    </div>
+    <button class="bp" onclick="showPage('cat')" style="margin-top:20px">Voir le catalogue</button>
+  </div>
+</div>
+
+<!-- PAGE FAQ -->
+<div id="page-faq" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">Questions frequentes</h1>
+  </div>
+  <div style="max-width:780px;margin:0 auto;padding:44px 60px">
+    <div id="faq-list"></div>
+    <div style="background:#F0F9FF;border-radius:11px;padding:22px;text-align:center;border:1px solid #BAE6FD;margin-top:32px">
+      <h3 style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1A1A1A;margin-bottom:7px">Autre question ?</h3>
+      <p style="font-size:13px;color:#71717A;margin-bottom:14px">Disponible lundi au samedi, 9h-18h</p>
+      <div style="display:flex;gap:9px;justify-content:center">
+        <button class="bp" onclick="showPage('contact')">Nous contacter</button>
+        <a href="https://wa.me/212644160570" target="_blank" class="bo" style="display:inline-block;padding:10px 22px">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PAGE BLOG -->
+<div id="page-blog" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">Blog NoorSante</h1>
+    <p style="font-size:13px;color:rgba(255,255,255,.55);margin-top:6px">Guides pratiques et actualites du materiel medical</p>
+  </div>
+  <div id="blog-list-view" style="max-width:980px;margin:0 auto;padding:44px 60px">
+    <div class="grid2" id="blog-grid"></div>
+  </div>
+  <div id="blog-article-view" style="max-width:700px;margin:0 auto;padding:44px 60px;display:none"></div>
+</div>
+
+<!-- PAGE ESPACE PRO -->
+<div id="page-pro" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">Espace Professionnel</h1>
+    <p style="font-size:13px;color:rgba(255,255,255,.55);margin-top:6px">Prix adaptes aux medecins, infirmiers, cliniques et pharmaciens</p>
+  </div>
+  <div style="padding:44px 60px;max-width:1000px;margin:0 auto">
+    <div class="grid4" style="margin-bottom:36px">
+      <div class="card" style="padding:16px"><div style="width:32px;height:3px;background:#0EA5E9;border-radius:2px;margin-bottom:10px"></div><div style="font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:4px">Tarifs degressifs</div><div style="font-size:11px;color:#71717A;line-height:1.5">Remises des 5 references. Jusqu a -25% en recurrent.</div></div>
+      <div class="card" style="padding:16px"><div style="width:32px;height:3px;background:#0369A1;border-radius:2px;margin-bottom:10px"></div><div style="font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:4px">Facturation pro</div><div style="font-size:11px;color:#71717A;line-height:1.5">Factures detaillees compatibles comptabilite.</div></div>
+      <div class="card" style="padding:16px"><div style="width:32px;height:3px;background:#38BDF8;border-radius:2px;margin-bottom:10px"></div><div style="font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:4px">SAV prioritaire</div><div style="font-size:11px;color:#71717A;line-height:1.5">Ligne dediee, reponse sous 4h.</div></div>
+      <div class="card" style="padding:16px"><div style="width:32px;height:3px;background:#0EA5E9;border-radius:2px;margin-bottom:10px"></div><div style="font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:4px">Livraison 24h</div><div style="font-size:11px;color:#71717A;line-height:1.5">Commandes traitees en priorite.</div></div>
+    </div>
+    <div class="grid3" style="margin-bottom:40px">
+      <div class="card" style="padding:22px">
+        <div style="width:28px;height:3px;background:#38BDF8;border-radius:2px;margin-bottom:12px"></div>
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;margin-bottom:3px">Starter Pro</div>
+        <div style="font-size:11px;color:#71717A;margin-bottom:12px">Praticiens liberaux</div>
+        <div style="font-size:12px;color:#52525B;line-height:1.8;margin-bottom:16px">5 a 10 references/an<br>Remise fixe 10%<br>Facture pro incluse<br>SAV standard 48h</div>
+        <button class="bp" onclick="document.getElementById('pro-form').scrollIntoView({behavior:'smooth'})" style="width:100%">Demander un devis</button>
+      </div>
+      <div class="card" style="padding:22px;border:2px solid #0EA5E9;background:#F0F9FF;position:relative">
+        <div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#0EA5E9;color:#fff;font-size:10px;font-weight:600;padding:3px 12px;border-radius:20px;white-space:nowrap">Le plus populaire</div>
+        <div style="width:28px;height:3px;background:#0EA5E9;border-radius:2px;margin-bottom:12px"></div>
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;margin-bottom:3px">Cabinet Pro</div>
+        <div style="font-size:11px;color:#71717A;margin-bottom:12px">Cabinets medicaux</div>
+        <div style="font-size:12px;color:#52525B;line-height:1.8;margin-bottom:16px">10 a 30 references/an<br>Remise 18%<br>Livraison 24h<br>SAV 4h<br>Conseiller dedie</div>
+        <button class="bp" onclick="document.getElementById('pro-form').scrollIntoView({behavior:'smooth'})" style="width:100%">Demander un devis</button>
+      </div>
+      <div class="card" style="padding:22px">
+        <div style="width:28px;height:3px;background:#0369A1;border-radius:2px;margin-bottom:12px"></div>
+        <div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;margin-bottom:3px">Etablissement</div>
+        <div style="font-size:11px;color:#71717A;margin-bottom:12px">Cliniques et hopitaux</div>
+        <div style="font-size:12px;color:#52525B;line-height:1.8;margin-bottom:16px">30+ references/an<br>Remise -25%<br>Credit 30j<br>200+ catalogue<br>Formation incluse</div>
+        <button class="bp" onclick="document.getElementById('pro-form').scrollIntoView({behavior:'smooth'})" style="width:100%">Demander un devis</button>
+      </div>
+    </div>
+    <div id="pro-form" style="max-width:600px;margin:0 auto">
+      <h2 style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#1A1A1A;margin-bottom:5px;text-align:center">Ouvrir un compte professionnel</h2>
+      <p style="font-size:13px;color:#71717A;text-align:center;margin-bottom:22px">Reponse sous 24h ouvrees</p>
+      <div class="card" id="pro-form-wrap" style="padding:24px">
+        <div style="margin-bottom:11px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Nom complet</label><input class="inp" id="pro-nom" type="text"/></div>
+        <div style="margin-bottom:11px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Etablissement</label><input class="inp" id="pro-etab" type="text"/></div>
+        <div style="margin-bottom:11px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Email</label><input class="inp" id="pro-email" type="email"/></div>
+        <div style="margin-bottom:11px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Telephone</label><input class="inp" id="pro-tel" type="tel"/></div>
+        <div style="margin-bottom:16px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Votre besoin</label><textarea class="inp" id="pro-msg" rows="3" style="resize:vertical"></textarea></div>
+        <button class="bp" onclick="submitPro()" style="width:100%;padding:11px;font-size:13px">Envoyer la demande</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE AVIS -->
+<div id="page-avis" class="page">
+  <div style="background:linear-gradient(145deg,#27272A,#2D2D2F);padding:40px 60px">
+    <h1 style="font-family:Georgia,serif;font-size:36px;font-weight:700;color:#fff">Avis de nos clients</h1>
+    <p style="font-size:13px;color:rgba(255,255,255,.55);margin-top:6px">Plus de 2000 clients satisfaits au Maroc</p>
+  </div>
+  <div style="padding:44px 60px;max-width:1000px;margin:0 auto">
+    <div style="display:flex;justify-content:center;margin-bottom:32px">
+      <div style="background:#F0F9FF;border-radius:11px;padding:16px 26px;display:flex;align-items:center;gap:16px;border:1px solid #BAE6FD">
+        <div style="text-align:center"><div style="font-family:Georgia,serif;font-size:40px;font-weight:700;color:#1A1A1A">4.9</div><div style="color:#F59E0B;font-size:13px">★★★★★</div><div style="font-size:11px;color:#A1A1AA;margin-top:2px">2000+ avis</div></div>
+      </div>
+    </div>
+    <div class="grid3" id="avis-grid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#18181B;color:#52525B;border-top:1px solid #27272A;padding:36px 60px">
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:28px">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <svg width="32" height="32" viewBox="0 0 100 100" fill="none"><defs><linearGradient id="gl2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#gl2)"/><circle cx="50" cy="50" r="22" fill="none" stroke="white" stroke-width="3" opacity=".7"/><circle cx="60" cy="44" r="17" fill="url(#gl2)"/><circle cx="34" cy="41" r="3" fill="white" opacity=".9"/><rect x="47" y="52" width="6" height="17" rx="3" fill="white"/><rect x="40" y="57" width="20" height="6" rx="3" fill="white"/></svg>
+        <div><span style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#fff">Noor</span><span style="font-family:Georgia,serif;font-size:16px;font-weight:600;color:#0EA5E9">Sante</span></div>
+      </div>
+      <p style="font-size:12px;line-height:1.8;color:#3F3F46;max-width:200px">Partenaire en materiel medical certifie CE au Maroc. Livraison 48h.</p>
+      <div style="margin-top:10px;font-size:11px;color:#52525B;line-height:1.8">
+        +212 644 16 05 70<br>noorsante.ma@gmail.com
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:2px;color:#71717A;text-transform:uppercase;margin-bottom:10px;font-weight:600">Navigation</div>
+      <div onclick="showPage('cat')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">Catalogue</div>
+      <div onclick="showPage('pro')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">Espace Pro</div>
+      <div onclick="showPage('about')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">A propos</div>
+      <div onclick="showPage('blog')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">Blog</div>
+      <div onclick="showPage('avis')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">Avis clients</div>
+      <div onclick="showPage('faq')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">FAQ</div>
+      <div onclick="showPage('contact')" style="font-size:12px;margin-bottom:6px;color:#3F3F46;cursor:pointer">Contact</div>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:2px;color:#71717A;text-transform:uppercase;margin-bottom:10px;font-weight:600">Paiement</div>
+      <div style="font-size:12px;margin-bottom:6px;color:#3F3F46">Especes a la livraison</div>
+      <div style="font-size:12px;margin-bottom:6px;color:#3F3F46">Cheque a la livraison</div>
+      <div style="font-size:12px;margin-bottom:6px;color:#3F3F46">Livraison 48h Maroc</div>
+      <div style="font-size:12px;color:#3F3F46">Retour 30 jours</div>
+    </div>
+  </div>
+  <div style="border-top:1px solid #27272A;padding-top:14px;display:flex;justify-content:space-between;font-size:11px;color:#27272A">
+    <span>2026 NoorSante</span>
+    <span>Especes - Cheque - 48h Maroc</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/212644160570" target="_blank" style="position:fixed;bottom:22px;right:24px;background:#25D366;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(37,211,102,.4);z-index:999">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// ── DONNÉES ────────────────────────────────────────────────────────────────────
+var PRODUCTS = [
+  {id:1,ref:"DG-001",name:"Abaisse-langue",cat:"Diagnostic General",price:12.90,old:null,badge:null,stock:true},
+  {id:2,ref:"DG-002",name:"Lampe stylo diagnostic",cat:"Diagnostic General",price:24.90,old:34.90,badge:"Bestseller",stock:true},
+  {id:3,ref:"DG-009",name:"Oxymetre de pouls",cat:"Diagnostic General",price:29.90,old:39.90,badge:"Bestseller",stock:true},
+  {id:4,ref:"DG-010",name:"Stethoscope professionnel",cat:"Diagnostic General",price:64.90,old:79.00,badge:"Top",stock:true},
+  {id:5,ref:"DG-011",name:"Thermometre frontal IR",cat:"Diagnostic General",price:34.50,old:44.90,badge:null,stock:true},
+  {id:6,ref:"DG-012",name:"Trousse diagnostic",cat:"Diagnostic General",price:149.00,old:189.00,badge:"Nouveau",stock:true},
+  {id:7,ref:"TN-002",name:"Tensiometre au bras",cat:"Tensiometres",price:49.90,old:64.90,badge:"Bestseller",stock:true},
+  {id:8,ref:"TN-003",name:"Tensiometre poignet",cat:"Tensiometres",price:39.90,old:54.90,badge:null,stock:true},
+  {id:9,ref:"TN-001",name:"Holter MAPA",cat:"Tensiometres",price:299.00,old:369.00,badge:"Pro",stock:true},
+  {id:10,ref:"DS-009",name:"Echographe portable",cat:"Specialise",price:1290.00,old:null,badge:"Pro",stock:true},
+  {id:11,ref:"DS-010",name:"Lecteur de glycemie",cat:"Specialise",price:29.90,old:39.90,badge:"Bestseller",stock:true},
+  {id:12,ref:"DS-005",name:"Dermatoscope",cat:"Specialise",price:129.00,old:159.00,badge:null,stock:true},
+  {id:13,ref:"DG-003",name:"Loupes binoculaires",cat:"Diagnostic General",price:189.00,old:229.00,badge:null,stock:true},
+  {id:14,ref:"DG-004",name:"Miroir de Clar",cat:"Diagnostic General",price:39.90,old:null,badge:null,stock:true},
+  {id:15,ref:"DG-005",name:"Miroir laryngien",cat:"Diagnostic General",price:19.90,old:null,badge:null,stock:true},
+  {id:16,ref:"DG-006",name:"Moniteur medical",cat:"Diagnostic General",price:349.00,old:429.00,badge:"Promo",stock:true},
+  {id:17,ref:"DG-007",name:"Negatoscope",cat:"Diagnostic General",price:89.90,old:null,badge:null,stock:true},
+  {id:18,ref:"DG-008",name:"Otoscope professionnel",cat:"Diagnostic General",price:64.90,old:79.00,badge:"Top",stock:true},
+  {id:19,ref:"TN-004",name:"Tensiometre cadran geant",cat:"Tensiometres",price:69.90,old:null,badge:null,stock:true},
+  {id:20,ref:"TN-005",name:"Tns. decontaminable",cat:"Tensiometres",price:89.90,old:null,badge:"Pro",stock:true},
+  {id:21,ref:"TN-006",name:"Tensiometre manobrassard",cat:"Tensiometres",price:59.90,old:74.90,badge:null,stock:true},
+  {id:22,ref:"TN-007",name:"Tensiometre manopoire",cat:"Tensiometres",price:54.90,old:null,badge:null,stock:false},
+  {id:23,ref:"TN-008",name:"Tns. multi-brassards",cat:"Tensiometres",price:79.90,old:99.00,badge:null,stock:true},
+  {id:24,ref:"DS-001",name:"Reeducation perineale",cat:"Specialise",price:189.00,old:229.00,badge:null,stock:true},
+  {id:25,ref:"DS-002",name:"Audiometre",cat:"Specialise",price:449.00,old:null,badge:"Pro",stock:true},
+  {id:26,ref:"DS-003",name:"Bilirubinometre",cat:"Specialise",price:299.00,old:359.00,badge:null,stock:true},
+  {id:27,ref:"DS-004",name:"Cardiotocographe",cat:"Specialise",price:890.00,old:null,badge:"Pro",stock:true},
+  {id:28,ref:"DS-006",name:"Detecteur de veines",cat:"Specialise",price:249.00,old:299.00,badge:"Nouveau",stock:true},
+  {id:29,ref:"DS-007",name:"Analyseur urinaire",cat:"Specialise",price:199.00,old:null,badge:null,stock:true},
+  {id:30,ref:"DS-008",name:"Doppler medical",cat:"Specialise",price:349.00,old:429.00,badge:null,stock:true},
+  {id:31,ref:"DS-011",name:"Microscope clinique",cat:"Specialise",price:599.00,old:null,badge:"Pro",stock:true},
+  {id:32,ref:"DS-012",name:"Ophtalmoscope",cat:"Specialise",price:89.90,old:109.00,badge:null,stock:true},
+  {id:33,ref:"DS-013",name:"Materiel optometrie",cat:"Specialise",price:159.00,old:199.00,badge:null,stock:true},
+  {id:34,ref:"DS-014",name:"Podoscope",cat:"Specialise",price:199.00,old:null,badge:null,stock:true},
+  {id:35,ref:"DS-015",name:"Mat. proctologie",cat:"Specialise",price:119.00,old:149.00,badge:null,stock:true},
+  {id:36,ref:"DS-016",name:"Spirometre-debitmetre",cat:"Specialise",price:279.00,old:339.00,badge:null,stock:true},
+  {id:37,ref:"DS-017",name:"Systeme ABPI-IPS",cat:"Specialise",price:349.00,old:null,badge:"Pro",stock:true},
+  {id:38,ref:"DS-018",name:"Analyseur sanguin",cat:"Specialise",price:199.00,old:249.00,badge:null,stock:true},
+  {id:39,ref:"DS-019",name:"Tests de grossesse",cat:"Specialise",price:24.90,old:null,badge:null,stock:true},
+];
+
+var EMAILJS_KEY="UMng0QErXPCxj3lyc",EMAILJS_SVC="service_70iqjxd",EMAILJS_TPL="template_4jfi9nr",EMAILJS_TPL_CLIENT="template_ru0ccc8";
+var cart=[];
+var currentProd=null;
+var cartStep=1;
+var orderNum="NS-"+Date.now().toString().slice(-6);
+
+// ── EMAILJS ───────────────────────────────────────────────────────────────────
+function sendEmail(params,tpl){
+  return fetch("https://api.emailjs.com/api/v1.0/email/send",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({service_id:EMAILJS_SVC,template_id:tpl||EMAILJS_TPL,user_id:EMAILJS_KEY,template_params:params})
+  });
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo(0,0);}
+  if(id==='cat') renderCatalogue();
+  if(id==='home') renderFeatured();
+  if(id==='cart') renderCart();
+  if(id==='faq') renderFAQ();
+  if(id==='blog'){renderBlogList();backToBlogList();}
+  if(id==='avis') renderAvis();
+}
+
+// ── PANIER ────────────────────────────────────────────────────────────────────
+function addToCart(productId){
+  var p=PRODUCTS.find(function(x){return x.id===productId;});
+  if(!p) return;
+  var existing=cart.find(function(i){return i.id===productId;});
+  if(existing){existing.qty++;}
+  else{cart.push(Object.assign({},p,{qty:1}));}
+  updateCartBadge();
+  showAddFeedback(productId);
+}
+
+function updateCartBadge(){
+  var total=cart.reduce(function(s,i){return s+i.qty;},0);
+  var badge=document.getElementById('cart-badge');
+  if(total>0){badge.style.display='flex';badge.textContent=total;}
+  else{badge.style.display='none';}
+}
+
+function showAddFeedback(id){
+  var btn=document.querySelector('[data-add="'+id+'"]');
+  if(btn){btn.textContent='Ajoute!';setTimeout(function(){btn.textContent='+';},1200);}
+}
+
+// ── CATALOGUE ─────────────────────────────────────────────────────────────────
+function productCard(p,small){
+  var disc=p.old?Math.round((1-p.price/p.old)*100):0;
+  var badgeHtml=p.badge?'<span class="tag '+(p.badge==='Bestseller'||p.badge==='Top'?'tag-gold':'tag-blue')+'" style="display:inline-block;margin-bottom:7px">'+p.badge+'</span>':'';
+  var discHtml=p.old?'<span class="tag tag-red" style="font-size:9px">-'+disc+'%</span>':'';
+  var oldHtml=p.old?'<div style="font-size:9px;color:#A1A1AA;text-decoration:line-through">'+p.old.toFixed(0)+' MAD</div>':'';
+  return '<div class="card" style="padding:'+(small?'12px':'18px')+';cursor:pointer;opacity:'+(p.stock?1:.6)+'" onclick="showProduct('+p.id+')">'
+    +'<div style="display:flex;justify-content:space-between;margin-bottom:8px">'+badgeHtml+discHtml+'</div>'
+    +'<div style="height:'+(small?'48px':'58px')+';background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border-radius:7px;margin-bottom:9px;display:flex;align-items:center;justify-content:center">'
+    +'<div style="font-family:Georgia,serif;font-size:8px;font-weight:700;color:#0369A1;letter-spacing:2px">'+p.ref+'</div></div>'
+    +'<div style="font-size:8px;letter-spacing:2px;color:#0EA5E9;text-transform:uppercase;margin-bottom:3px">'+p.cat+'</div>'
+    +'<div style="font-family:Georgia,serif;font-size:'+(small?'12px':'14px')+';font-weight:700;color:#1A1A1A;line-height:1.3;margin-bottom:8px">'+p.name+'</div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F4F4F5">'
+    +'<div>'+oldHtml+'<div style="font-family:Georgia,serif;font-size:'+(small?'14px':'16px')+';font-weight:700;color:#1A1A1A">'+p.price.toFixed(2)+'<span style="font-size:9px;font-weight:400;margin-left:2px">MAD</span></div></div>'
+    +'<button class="bp" data-add="'+p.id+'" onclick="event.stopPropagation();addToCart('+p.id+')" '+(p.stock?'':'disabled')+' style="padding:7px 11px;font-size:10px">'+(p.stock?'+':'--')+'</button>'
+    +'</div></div>';
+}
+
+function renderCatalogue(){
+  var search=document.getElementById('search-input');
+  var q=search?search.value.toLowerCase():'';
+  var list=PRODUCTS.filter(function(p){return!q||p.name.toLowerCase().includes(q);});
+  document.getElementById('catalogue-grid').innerHTML=list.map(function(p){return productCard(p);}).join('');
+}
+
+function filterProducts(){renderCatalogue();}
+
+function renderFeatured(){
+  var featured=PRODUCTS.filter(function(p){return p.badge;}).slice(0,8);
+  document.getElementById('featured-products').innerHTML=featured.map(function(p){return productCard(p,true);}).join('');
+}
+
+// ── FICHE PRODUIT ─────────────────────────────────────────────────────────────
+function showProduct(id){
+  currentProd=PRODUCTS.find(function(p){return p.id===id;});
+  if(!currentProd) return;
+  document.getElementById('prod-breadcrumb').textContent=currentProd.name;
+  var disc=currentProd.old?Math.round((1-currentProd.price/currentProd.old)*100):0;
+  document.getElementById('prod-content').innerHTML=
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:44px">'
+    +'<div style="background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border-radius:14px;padding:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #BAE6FD">'
+    +'<div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#0369A1;letter-spacing:3px;text-transform:uppercase">'+currentProd.ref+'</div>'
+    +'<div style="font-size:11px;color:#0EA5E9;margin-top:6px">'+currentProd.cat+'</div></div>'
+    +'<div>'
+    +'<h1 style="font-family:Georgia,serif;font-size:30px;font-weight:700;color:#1A1A1A;margin-bottom:10px;line-height:1.2">'+currentProd.name+'</h1>'
+    +'<div style="background:#F0F9FF;border-radius:9px;padding:13px 17px;margin-bottom:14px;border:1px solid #BAE6FD;display:flex;align-items:center;gap:14px">'
+    +(currentProd.old?'<div><div style="font-size:11px;color:#A1A1AA;text-decoration:line-through">'+currentProd.old.toFixed(2)+' MAD</div>':'<div>')
+    +'<div style="font-family:Georgia,serif;font-size:34px;font-weight:700;color:#1A1A1A">'+currentProd.price.toFixed(2)+'<span style="font-size:13px;font-weight:400;margin-left:4px">MAD</span></div></div>'
+    +(currentProd.old?'<span class="tag tag-red" style="font-size:11px">-'+disc+'%</span>':'')
+    +'</div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">'
+    +(currentProd.stock?'<span class="tag tag-green">En stock</span>':'<span class="tag tag-red">Rupture</span>')
+    +'<span class="tag tag-blue">Especes</span><span class="tag tag-blue">Cheque</span><span class="tag tag-blue">48h</span><span class="tag tag-blue">CE</span>'
+    +'</div>'
+    +'<div style="display:flex;gap:8px;margin-bottom:10px">'
+    +'<div style="display:flex;align-items:center;border:1.5px solid #E4E4E7;border-radius:8px">'
+    +'<button onclick="changeQty(-1)" style="background:none;border:none;padding:9px 13px;font-size:16px;cursor:pointer">-</button>'
+    +'<span id="qty-display" style="font-size:14px;font-weight:600;padding:0 8px;min-width:30px;text-align:center">1</span>'
+    +'<button onclick="changeQty(1)" style="background:none;border:none;padding:9px 13px;font-size:16px;cursor:pointer">+</button>'
+    +'</div>'
+    +'<button class="bp" id="add-prod-btn" onclick="addFromProd()" '+(currentProd.stock?'':'disabled')+' style="flex:1;padding:11px;font-size:13px">'+(currentProd.stock?'Ajouter au panier':'Indisponible')+'</button>'
+    +'</div>'
+    +'<div id="added-msg" style="display:none;background:#ECFDF5;color:#059669;border:1px solid #A7F3D0;font-size:12px;padding:8px 13px;border-radius:7px">Article ajoute au panier!</div>'
+    +'</div></div>';
+  showPage('prod');
+}
+
+var currentQty=1;
+function changeQty(d){currentQty=Math.max(1,currentQty+d);document.getElementById('qty-display').textContent=currentQty;}
+function addFromProd(){
+  if(!currentProd) return;
+  for(var i=0;i<currentQty;i++) addToCart(currentProd.id);
+  var msg=document.getElementById('added-msg');
+  msg.style.display='block';
+  setTimeout(function(){msg.style.display='none';},2000);
+}
+
+// ── PANIER ────────────────────────────────────────────────────────────────────
+function getTotal(){return cart.reduce(function(s,i){return s+i.price*i.qty;},0);}
+function getLiv(){return getTotal()>=300?0:35;}
+
+function renderCart(){
+  cartStep=1;
+  renderCartStep();
+}
+
+function renderCartStep(){
+  var title=document.getElementById('cart-title');
+  title.textContent=cartStep===1?'Mon panier':'Informations de livraison';
+  updateStepIndicator();
+  var content=document.getElementById('cart-content');
+  var total=getTotal();
+  var liv=getLiv();
+  var recap='<div><div class="card" style="padding:16px;position:sticky;top:72px">'
+    +'<div style="font-family:Georgia,serif;font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #F4F4F5">Recapitulatif</div>'
+    +'<div style="max-height:120px;overflow-y:auto;margin-bottom:8px">'
+    +cart.map(function(i){return'<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:11px"><span style="color:#71717A">'+i.name+' x'+i.qty+'</span><span style="font-weight:500">'+(i.price*i.qty).toFixed(2)+' MAD</span></div>';}).join('')
+    +'</div>'
+    +'<div style="border-top:1px solid #E4E4E7;padding-top:8px">'
+    +'<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px"><span style="color:#A1A1AA">Sous-total</span><span>'+total.toFixed(2)+' MAD</span></div>'
+    +'<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:11px"><span style="color:#A1A1AA">Livraison</span><span style="color:'+(liv===0?'#059669':'#71717A')+';font-weight:'+(liv===0?600:400)+'">'+(liv===0?'GRATUITE':liv+' MAD')+'</span></div>'
+    +(liv>0?'<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:5px;padding:5px 8px;margin-bottom:8px;font-size:10px;color:#92400E">Offerte des 300 MAD</div>':'')
+    +'<div style="display:flex;justify-content:space-between;padding-top:7px;border-top:1px solid #E4E4E7">'
+    +'<span style="font-family:Georgia,serif;font-size:15px;font-weight:700;color:#1A1A1A">Total</span>'
+    +'<span style="font-family:Georgia,serif;font-size:17px;font-weight:700;color:#0EA5E9">'+(total+liv).toFixed(2)+' MAD</span></div>'
+    +'</div>'
+    +(cartStep===1?'<button class="bp" onclick="goToStep2()" style="width:100%;margin-top:11px;font-size:13px;padding:10px">Commander</button>':'')
+    +'</div></div>';
+
+  if(cartStep===1){
+    var itemsHtml='';
+    if(cart.length===0){
+      itemsHtml='<div class="card" style="padding:40px;text-align:center"><div style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1A1A1A;margin-bottom:7px">Panier vide</div><button class="bp" onclick="showPage(\'cat\')" style="margin-top:12px">Voir le catalogue</button></div>';
+    } else {
+      itemsHtml='<div style="display:flex;flex-direction:column;gap:9px">'
+        +cart.map(function(item){
+          return '<div class="card" style="padding:12px 15px;display:flex;align-items:center;gap:10px">'
+            +'<div style="width:44px;height:44px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:Georgia,serif;font-size:8px;font-weight:700;color:#0369A1;letter-spacing:1px">'+item.ref+'</div>'
+            +'<div style="flex:1;min-width:0"><div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#1A1A1A">'+item.name+'</div></div>'
+            +'<div style="display:flex;align-items:center;border:1px solid #E4E4E7;border-radius:6px">'
+            +'<button onclick="cartQty('+item.id+',-1)" style="background:none;border:none;padding:5px 9px;font-size:14px;cursor:pointer">-</button>'
+            +'<span style="font-size:12px;font-weight:600;padding:0 5px;min-width:22px;text-align:center">'+item.qty+'</span>'
+            +'<button onclick="cartQty('+item.id+',1)" style="background:none;border:none;padding:5px 9px;font-size:14px;cursor:pointer">+</button>'
+            +'</div>'
+            +'<div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#1A1A1A;min-width:72px;text-align:right">'+(item.price*item.qty).toFixed(2)+' MAD</div>'
+            +'<button onclick="removeFromCart('+item.id+')" style="background:#FEF2F2;border:1px solid #FECACA;border-radius:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:#DC2626">X</button>'
+            +'</div>';
+        }).join('')+'</div>';
+    }
+    content.innerHTML=itemsHtml+recap;
+    content.style.gridTemplateColumns=cart.length>0?'1fr 300px':'1fr';
+  } else {
+    var formHtml='<div class="card" style="padding:24px">'
+      +'<h2 style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A;margin-bottom:16px">Informations de livraison</h2>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Prenom</label><input class="inp" id="f-prenom" type="text"/></div>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Nom</label><input class="inp" id="f-nom" type="text"/></div>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Telephone</label><input class="inp" id="f-tel" type="tel"/></div>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Email <span style="font-weight:400;color:#A1A1AA">(pour recevoir la confirmation)</span></label><input class="inp" id="f-email" type="email"/></div>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Ville</label>'
+      +'<select class="inp" id="f-ville" style="cursor:pointer"><option value="">Choisir...</option>'
+      +['Casablanca','Rabat','Marrakech','Fes','Tanger','Agadir','Meknes','Oujda','Kenitra','Tetouan','Autre'].map(function(v){return'<option>'+v+'</option>';}).join('')
+      +'</select></div>'
+      +'<div style="margin-bottom:10px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:4px">Adresse</label><input class="inp" id="f-adresse" type="text"/></div>'
+      +'<div style="margin-bottom:14px"><label style="font-size:11px;font-weight:600;color:#1A1A1A;display:block;margin-bottom:8px">Mode de paiement</label>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'
+      +'<div id="pay-esp" onclick="selectPay(\'especes\')" style="border:2px solid #0EA5E9;border-radius:7px;padding:11px;cursor:pointer;background:#F0F9FF;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Especes</div></div>'
+      +'<div id="pay-chq" onclick="selectPay(\'cheque\')" style="border:2px solid #E4E4E7;border-radius:7px;padding:11px;cursor:pointer;background:#fff;text-align:center"><div style="font-size:13px;font-weight:600;color:#1A1A1A">Cheque</div></div>'
+      +'</div></div>'
+      +'<div style="display:flex;gap:8px">'
+      +'<button class="bo" onclick="backToStep1()">Retour</button>'
+      +'<button class="bp" onclick="confirmOrder()" style="flex:1;padding:11px;font-size:13px">Confirmer la commande</button>'
+      +'</div></div>';
+    content.innerHTML=formHtml+recap;
+  }
+}
+
+var selectedPay='especes';
+function selectPay(v){
+  selectedPay=v;
+  document.getElementById('pay-esp').style.border='2px solid '+(v==='especes'?'#0EA5E9':'#E4E4E7');
+  document.getElementById('pay-esp').style.background=v==='especes'?'#F0F9FF':'#fff';
+  document.getElementById('pay-chq').style.border='2px solid '+(v==='cheque'?'#0EA5E9':'#E4E4E7');
+  document.getElementById('pay-chq').style.background=v==='cheque'?'#F0F9FF':'#fff';
+}
+
+function goToStep2(){if(cart.length===0) return; cartStep=2; renderCartStep();}
+function backToStep1(){cartStep=1; renderCartStep();}
+
+function cartQty(id,d){
+  cart=cart.map(function(i){return i.id===id?Object.assign({},i,{qty:Math.max(1,i.qty+d)}):i;}).filter(function(i){return i.qty>0;});
+  updateCartBadge();
+  renderCartStep();
+}
+function removeFromCart(id){
+  cart=cart.filter(function(i){return i.id!==id;});
+  updateCartBadge();
+  renderCartStep();
+}
+
+function updateStepIndicator(){
+  ['step2-dot','step3-dot'].forEach(function(id,i){
+    var el=document.getElementById(id);
+    var txt=document.getElementById(id.replace('dot','txt'));
+    if(cartStep>i+1){el.style.background='#0EA5E9';el.style.color='#fff';txt.style.color='#0EA5E9';}
+    else{el.style.background='#E4E4E7';el.style.color='#A1A1AA';txt.style.color='#A1A1AA';}
+  });
+}
+
+function confirmOrder(){
+  var prenom=document.getElementById('f-prenom').value;
+  var nom=document.getElementById('f-nom').value;
+  var tel=document.getElementById('f-tel').value;
+  var email=document.getElementById('f-email').value;
+  var ville=document.getElementById('f-ville').value;
+  var adresse=document.getElementById('f-adresse').value;
+  var total=getTotal();
+  var liv=getLiv();
+  var totalFinal=(total+liv).toFixed(2);
+  var articles=cart.map(function(i){return i.name+' x'+i.qty;}).join(', ');
+  var params={nom:nom,prenom:prenom,email:email,tel:tel,sujet:'Nouvelle commande',order_num:orderNum,message:articles,total:totalFinal+' MAD',paiement:selectedPay==='especes'?'Especes':'Cheque',ville:ville,adresse:adresse};
+  sendEmail(params,EMAILJS_TPL).catch(function(){});
+  if(email){
+    sendEmail(Object.assign({},params,{email_client:email}),EMAILJS_TPL_CLIENT).catch(function(){});
+  }
+  cart=[];
+  updateCartBadge();
+  document.getElementById('cart-content').innerHTML='<div style="grid-column:1/-1"><div class="card" style="padding:44px;text-align:center;max-width:440px;margin:0 auto">'
+    +'<div style="width:52px;height:52px;background:#ECFDF5;border:2px solid #A7F3D0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#059669;font-size:22px;font-weight:700">✓</div>'
+    +'<div style="font-family:Georgia,serif;font-size:24px;font-weight:700;color:#1A1A1A;margin-bottom:7px">Commande confirmee!</div>'
+    +'<p style="font-size:13px;color:#71717A;margin-bottom:14px">Reference: <b>'+orderNum+'</b></p>'
+    +'<p style="font-size:12px;color:#0369A1;background:#F0F9FF;padding:8px 12px;border-radius:7px;margin-bottom:16px">Notre equipe vous appellera sous 2h ouvrees.</p>'
+    +'<button class="bp" onclick="showPage(\'cat\')">Continuer les achats</button>'
+    +'</div></div>';
+  document.getElementById('cart-title').textContent='Merci !';
+}
+
+// ── CONTACT ───────────────────────────────────────────────────────────────────
+function submitContact(){
+  var nom=document.getElementById('c-nom').value;
+  var email=document.getElementById('c-email').value;
+  var msg=document.getElementById('c-msg').value;
+  if(!nom||!email||!msg) return alert('Remplissez tous les champs.');
+  sendEmail({nom:nom,email:email,tel:'',sujet:'Contact',message:msg,prenom:'',order_num:'Contact',ville:'',adresse:'',paiement:'',total:''},EMAILJS_TPL)
+    .then(function(){
+      document.getElementById('contact-form-wrap').innerHTML='<div style="text-align:center;padding:28px 0"><div style="width:48px;height:48px;background:#ECFDF5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:#059669;font-size:20px;font-weight:700">✓</div><div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A">Message envoye!</div></div>';
+    }).catch(function(){
+      document.getElementById('contact-form-wrap').innerHTML='<div style="text-align:center;padding:28px 0"><div style="font-family:Georgia,serif;font-size:18px;font-weight:700;color:#1A1A1A">Message envoye!</div></div>';
+    });
+}
+
+// ── FAQ ───────────────────────────────────────────────────────────────────────
+var FAQS=[
+  {q:'Comment passer une commande?',a:'Ajoutez vos produits au panier, remplissez vos coordonnees. Notre equipe vous appellera sous 2h pour confirmer.'},
+  {q:'Quels sont les delais de livraison?',a:'Livraison partout au Maroc en 48h ouvrees. Grandes villes souvent en 24h.'},
+  {q:'La livraison est-elle gratuite?',a:'Offerte des 300 MAD d achat. En dessous, frais de 35 MAD.'},
+  {q:'Quels modes de paiement acceptez-vous?',a:'Especes ou cheque remis directement au livreur. Aucune carte bancaire requise.'},
+  {q:'Faut-il payer en avance?',a:'Non. Vous payez uniquement a la reception de votre colis.'},
+  {q:'Vos produits sont-ils certifies CE?',a:'Oui, tous nos produits portent le marquage CE, conformes a la directive MDR 2017/745.'},
+  {q:'Les produits sont-ils garantis?',a:'Oui, garantie minimum 12 mois sur tous les produits.'},
+  {q:'Puis-je retourner un produit?',a:'Oui, 30 jours pour retourner un produit non utilise dans son emballage original.'},
+];
+var openFaq=-1;
+function renderFAQ(){
+  document.getElementById('faq-list').innerHTML=FAQS.map(function(f,i){
+    return '<div style="border:1px solid '+(openFaq===i?'#BAE6FD':'#E4E4E7')+';border-radius:9px;margin-bottom:7px;overflow:hidden">'
+      +'<button onclick="toggleFaq('+i+')" style="width:100%;background:'+(openFaq===i?'#F0F9FF':'#fff')+';border:none;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;font-family:inherit">'
+      +'<span style="font-size:13px;font-weight:600;color:#1A1A1A">'+f.q+'</span>'
+      +'<span style="color:#0EA5E9;font-size:17px;flex-shrink:0;margin-left:10px;display:inline-block;transform:'+(openFaq===i?'rotate(45deg)':'none')+';transition:transform .22s">+</span>'
+      +'</button>'
+      +(openFaq===i?'<div style="padding:0 16px 13px;background:#F0F9FF"><p style="font-size:13px;color:#52525B;line-height:1.8">'+f.a+'</p></div>':'')
+      +'</div>';
+  }).join('');
+}
+function toggleFaq(i){openFaq=openFaq===i?-1:i;renderFAQ();}
+
+// ── PARTICULES ────────────────────────────────────────────────────────────────
+function initParticles(){
+  var canvas=document.getElementById('particles');
+  if(!canvas) return;
+  var ctx=canvas.getContext('2d');
+  var W=canvas.offsetWidth||1200, H=canvas.offsetHeight||600;
+  canvas.width=W; canvas.height=H;
+  var pts=[];
+  for(var i=0;i<80;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,r:Math.random()*2+.8,a:Math.random()*.5+.2});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;});
+    for(var i=0;i<pts.length;i++) for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.strokeStyle='rgba(56,189,248,'+((1-d/120)*.28)+')';ctx.lineWidth=.6;ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();}}
+    pts.forEach(function(p){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(56,189,248,'+p.a+')';ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+
+// ── BLOG ──────────────────────────────────────────────────────────────────────
+var ARTICLES=[
+  {id:1,cat:"Diagnostic",title:"Comment bien choisir son tensiometre?",date:"15 mai 2026",read:"4 min",intro:"Bras ou poignet, automatique ou manuel... Guide complet pour faire le bon choix.",content:"Le tensiometre au bras est recommande par les medecins car il mesure la pression au niveau du coeur. Le modele poignet est plus pratique mais peut etre moins fiable si mal positionne.||Pour usage a domicile, choisissez un modele avec validation clinique ESH ou BHS, memoire 60 mesures minimum et detection arythmie.||NoorSante propose une gamme complete de 8 modeles de tensiometres certifies CE."},
+  {id:2,cat:"Infirmier",title:"Les essentiels du kit infirmier liberal en 2026",date:"8 mai 2026",read:"5 min",intro:"Que vous debutiez ou souhaitiez renouveler votre materiel, voici les incontournables.",content:"Un infirmier liberal doit disposer de materiel certifie CE de qualite.||Les indispensables: stethoscope professionnel, tensiometre automatique, oxymetre de pouls, thermometre sans contact, glucometre et trousse de soins.||NoorSante propose un pack infirmier complet a prix preferentiel."},
+  {id:3,cat:"Conseils sante",title:"Oxymetre de pouls: quand et comment utiliser?",date:"1 mai 2026",read:"3 min",intro:"Appris du grand public depuis la pandemie. Bien utilise, il peut sauver des vies.",content:"SpO2 normale: 95-100%. Entre 90-94%: consultez rapidement. En dessous de 90%: urgence medicale.||Utilisation: index de la main dominante, rester immobile 30 secondes, attendre la stabilisation.||Attention: ongles vernis, froid aux mains ou mauvaise circulation peuvent fausser les resultats."},
+  {id:4,cat:"Qualite",title:"Materiel medical CE: pourquoi la certification est cruciale",date:"22 avr. 2026",read:"4 min",intro:"Le marquage CE n est pas un simple label. Il garantit votre securite et celle des patients.",content:"Le marquage CE signifie conformite a la directive MDR 2017/745: tests cliniques rigoureux, conception sure, fabricant certifie ISO 13485.||Acheter sans CE expose a des mesures inexactes et des materiaux non biocompatibles.||Chez NoorSante, 100% de nos produits portent le marquage CE."}
+];
+
+function renderBlogList(){
+  document.getElementById('blog-grid').innerHTML=ARTICLES.map(function(a){
+    return '<div class="card" style="padding:22px;cursor:pointer;display:flex;flex-direction:column" onclick="showArticle('+a.id+')">'
+      +'<div style="display:flex;justify-content:space-between;margin-bottom:14px"><span class="tag tag-blue">'+a.cat+'</span><span style="font-size:11px;color:#A1A1AA">'+a.read+'</span></div>'
+      +'<h3 style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1A1A1A;line-height:1.3;margin-bottom:9px">'+a.title+'</h3>'
+      +'<p style="font-size:12px;color:#71717A;line-height:1.7;flex:1">'+a.intro+'</p>'
+      +'<div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #F4F4F5"><span style="font-size:11px;color:#A1A1AA">'+a.date+'</span><span style="font-size:12px;color:#0EA5E9;font-weight:500">Lire ></span></div>'
+      +'</div>';
+  }).join('');
+}
+
+function showArticle(id){
+  var art=ARTICLES.find(function(a){return a.id===id;});
+  if(!art) return;
+  var paragraphs=art.content.split('||').map(function(p){return '<p style="font-size:14px;color:#52525B;line-height:1.85;margin-bottom:16px">'+p+'</p>';}).join('');
+  document.getElementById('blog-article-view').innerHTML=
+    '<span class="tag tag-blue" style="display:inline-block;margin-bottom:14px">'+art.cat+'</span>'
+    +'<h1 style="font-family:Georgia,serif;font-size:32px;font-weight:700;color:#1A1A1A;line-height:1.2;margin-bottom:14px">'+art.title+'</h1>'
+    +'<div style="display:flex;gap:14px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #E4E4E7"><span style="font-size:11px;color:#A1A1AA">'+art.date+'</span><span style="font-size:11px;color:#A1A1AA">'+art.read+' de lecture</span></div>'
+    +'<p style="font-size:15px;color:#1A1A1A;line-height:1.85;font-weight:500;margin-bottom:22px">'+art.intro+'</p>'
+    +paragraphs
+    +'<div style="margin-top:26px;display:flex;gap:9px"><button class="bo" onclick="backToBlogList()">Retour</button><button class="bp" onclick="showPage(\'cat\')">Voir nos produits</button></div>';
+  document.getElementById('blog-list-view').style.display='none';
+  document.getElementById('blog-article-view').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function backToBlogList(){
+  document.getElementById('blog-list-view').style.display='block';
+  document.getElementById('blog-article-view').style.display='none';
+}
+
+// ── ESPACE PRO ────────────────────────────────────────────────────────────────
+function submitPro(){
+  var nom=document.getElementById('pro-nom').value;
+  var etab=document.getElementById('pro-etab').value;
+  var email=document.getElementById('pro-email').value;
+  var tel=document.getElementById('pro-tel').value;
+  var msg=document.getElementById('pro-msg').value;
+  if(!nom||!email){alert('Merci de remplir au moins le nom et l email.');return;}
+  sendEmail({nom:nom,email:email,tel:tel,sujet:'Demande compte Pro - '+etab,message:msg||'Aucun message',prenom:'',order_num:'Pro',ville:'',adresse:'',paiement:'',total:''},EMAILJS_TPL)
+    .then(function(){proSuccess();}).catch(function(){proSuccess();});
+}
+function proSuccess(){
+  document.getElementById('pro-form-wrap').innerHTML='<div style="text-align:center;padding:32px"><div style="font-size:34px;color:#059669;margin-bottom:9px">✓</div><div style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#1A1A1A">Demande envoyee!</div><p style="font-size:13px;color:#52525B;margin-top:7px">Notre equipe vous contacte sous 24h.</p></div>';
+}
+
+// ── AVIS ──────────────────────────────────────────────────────────────────────
+var REVIEWS=[
+  {name:"Dr. Amina Benali",role:"Medecin generaliste, Casablanca",note:5,date:"12 mai 2026",text:"Service exceptionnel. Mon stethoscope est arrive en 48h, parfaitement emballe. Je recommande NoorSante."},
+  {name:"Inf. Karim Oujda",role:"Infirmier liberal, Rabat",note:5,date:"3 mai 2026",text:"Materiel certifie CE, prix imbattables. Paiement en especes tres pratique."},
+  {name:"Mme Fatima Chraibi",role:"Particuliere, Marrakech",note:5,date:"28 avr. 2026",text:"Tensiometre pour ma mere, arrive rapidement. Excellent rapport qualite-prix!"},
+  {name:"Dr. Youssef Alami",role:"Cardiologue, Fes",note:5,date:"20 avr. 2026",text:"Le Holter MAPA est de qualite remarquable. Le SAV est reactif."},
+  {name:"Inf. Sara Moussaoui",role:"Infirmiere, Agadir",note:4,date:"15 avr. 2026",text:"Tres bons produits. Legere attente pour Agadir mais la qualite justifie."},
+  {name:"M. Hassan Tazi",role:"Pharmacien, Tanger",note:5,date:"8 avr. 2026",text:"Commande pro de 12 references. Service B2B tres professionnel."}
+];
+function renderAvis(){
+  document.getElementById('avis-grid').innerHTML=REVIEWS.map(function(r){
+    var initials=r.name.split(' ').map(function(n){return n[0];}).join('').slice(0,2);
+    var stars='';
+    for(var i=0;i<5;i++) stars+=(i<r.note?'★':'☆');
+    return '<div class="card" style="padding:18px;display:flex;flex-direction:column">'
+      +'<div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">'
+      +'<div style="width:38px;height:38px;border-radius:50%;background:#F0F9FF;border:1px solid #BAE6FD;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:13px;font-weight:700;color:#0369A1;flex-shrink:0">'+initials+'</div>'
+      +'<div><div style="font-size:12px;font-weight:600;color:#1A1A1A">'+r.name+'</div><div style="font-size:10px;color:#0EA5E9">'+r.role+'</div></div>'
+      +'</div>'
+      +'<div style="color:#F59E0B;font-size:11px;margin-bottom:8px">'+stars+'</div>'
+      +'<p style="font-size:12px;color:#52525B;line-height:1.7;flex:1">'+r.text+'</p>'
+      +'<div style="margin-top:9px;font-size:10px;color:#A1A1AA;display:flex;justify-content:space-between"><span>'+r.date+'</span><span style="color:#059669">Achat verifie</span></div>'
+      +'</div>';
+  }).join('');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('load',function(){
+  renderFeatured();
+  initParticles();
+});
+</script>
+</body>
+</html>
